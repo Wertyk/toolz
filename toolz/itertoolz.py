@@ -12,6 +12,7 @@ from typing import Any, TypeVar
 from toolz.utils import no_default
 
 _T = TypeVar('_T')
+_K = TypeVar('_K')
 
 
 __all__ = ('remove', 'accumulate', 'groupby', 'merge_sorted', 'interleave',
@@ -22,7 +23,7 @@ __all__ = ('remove', 'accumulate', 'groupby', 'merge_sorted', 'interleave',
            'join', 'tail', 'diff', 'topk', 'peek', 'peekn', 'random_sample')
 
 
-def remove(predicate, seq):
+def remove(predicate: Callable[[_T], bool], seq: Iterable[_T]) -> Iterator[_T]:
     """ Return those items of sequence for which predicate(item) is False
 
     >>> def iseven(x):
@@ -33,7 +34,8 @@ def remove(predicate, seq):
     return filterfalse(predicate, seq)
 
 
-def accumulate(binop, seq, initial=no_default):
+def accumulate(binop: Callable[[_T, _T], _T], seq: Iterable[_T],
+               initial: Any = no_default) -> Iterator[_T]:
     """ Repeatedly apply binary function to a sequence, accumulating results
 
     >>> from operator import add, mul
@@ -74,7 +76,8 @@ def accumulate(binop, seq, initial=no_default):
         yield result
 
 
-def groupby(key, seq):
+def groupby(key: Any,
+            seq: Iterable[_T]) -> dict[_K, list[_T]]:
     """ Group a collection by a key function
 
     >>> names = ['Alice', 'Bob', 'Charlie', 'Dan', 'Edith', 'Frank']
@@ -104,7 +107,7 @@ def groupby(key, seq):
     d = collections.defaultdict(lambda: [].append)
     for item in seq:
         d[key(item)](item)
-    rv = {}
+    rv: dict[_K, list[_T]] = {}
     for k, v in d.items():
         rv[k] = v.__self__
     return rv
