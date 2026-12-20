@@ -645,7 +645,7 @@ def reduceby(key: Any,
     return d
 
 
-def iterate(func, x):
+def iterate(func: Callable[[_T], _T], x: _T) -> Iterator[_T]:
     """ Repeatedly apply a function func onto an original input
 
     Yields x, then func(x), then func(func(x)), then func(func(func(x))), etc..
@@ -675,7 +675,7 @@ def iterate(func, x):
         x = func(x)
 
 
-def sliding_window(n, seq):
+def sliding_window(n: int, seq: Iterable[_T]) -> Iterator[tuple[_T, ...]]:
     """ A sequence of overlapping subsequences
 
     >>> list(sliding_window(2, [1, 2, 3, 4]))
@@ -695,7 +695,8 @@ def sliding_window(n, seq):
 no_pad = '__no__pad__'
 
 
-def partition(n, seq, pad=no_pad):
+def partition(n: int, seq: Iterable[_T],
+              pad: Any = no_pad) -> Iterator[tuple[Any, ...]]:
     """ Partition sequence into tuples of length n
 
     >>> list(partition(2, [1, 2, 3, 4]))
