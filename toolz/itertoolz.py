@@ -986,7 +986,7 @@ def diff(*seqs: Any, **kwargs: Any) -> Iterator[tuple[Any, ...]]:
                 yield items
 
 
-def topk(k, seq, key=None):
+def topk(k: int, seq: Iterable[_T], key: Any = None) -> tuple[_T, ...]:
     """ Find the k largest elements of a sequence
 
     Operates lazily in ``n*log(k)`` time
@@ -1007,7 +1007,7 @@ def topk(k, seq, key=None):
     return tuple(heapq.nlargest(k, seq, key=key))
 
 
-def peek(seq):
+def peek(seq: Iterable[_T]) -> tuple[_T, Iterator[_T]]:
     """ Retrieve the next element of a sequence
 
     Returns the first element and an iterable equivalent to the original
@@ -1025,7 +1025,7 @@ def peek(seq):
     return item, itertools.chain((item,), iterator)
 
 
-def peekn(n, seq):
+def peekn(n: int, seq: Iterable[_T]) -> tuple[tuple[_T, ...], Iterator[_T]]:
     """ Retrieve the next n elements of a sequence
 
     Returns a tuple of the first n elements and an iterable equivalent
