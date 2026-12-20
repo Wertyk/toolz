@@ -414,14 +414,14 @@ def last(seq):
 rest = partial(drop, 1)
 
 
-def _get(ind, seq, default):
+def _get(ind: Any, seq: Any, default: Any) -> Any:
     try:
         return seq[ind]
     except (KeyError, IndexError):
         return default
 
 
-def get(ind, seq, default=no_default):
+def get(ind: Any, seq: Any, default: Any = no_default) -> Any:
     """ Get element in a sequence or dict
 
     Provides standard indexing
@@ -478,7 +478,7 @@ def get(ind, seq, default=no_default):
             return default
 
 
-def concat(seqs):
+def concat(seqs: Iterable[Iterable[_T]]) -> Iterator[_T]:
     """ Concatenate zero or more iterables, any of which may be infinite.
 
     An infinite sequence will prevent the rest of the arguments from
