@@ -5,6 +5,7 @@ import collections
 from functools import reduce
 from collections.abc import Mapping
 from collections.abc import Callable, MutableMapping
+from typing import Tuple
 from typing import Any, Dict, List, TypeVar
 
 __all__ = ('merge', 'merge_with', 'valmap', 'keymap', 'itemmap',
@@ -12,6 +13,8 @@ __all__ = ('merge', 'merge_with', 'valmap', 'keymap', 'itemmap',
            'assoc', 'dissoc', 'assoc_in', 'update_in', 'get_in')
 
 
+_K = TypeVar('_K')
+_K2 = TypeVar('_K2')
 _V = TypeVar('_V')
 _V2 = TypeVar('_V2')
 
@@ -82,7 +85,10 @@ def merge_with(func: Callable[[List[_V]], _V2],
     return result
 
 
-def valmap(func, d, factory=dict):
+def valmap(func: Callable[[_V], _V2],
+           d: Any,
+           factory: Callable[[], Any] = dict
+           ) -> Any:
     """ Apply function to values of dictionary
 
     >>> bills = {"Alice": [20, 15, 30], "Bob": [10, 35]}
@@ -98,7 +104,10 @@ def valmap(func, d, factory=dict):
     return rv
 
 
-def keymap(func, d, factory=dict):
+def keymap(func: Callable[[_K], _K2],
+           d: Any,
+           factory: Callable[[], Any] = dict
+           ) -> Any:
     """ Apply function to keys of dictionary
 
     >>> bills = {"Alice": [20, 15, 30], "Bob": [10, 35]}
@@ -114,7 +123,10 @@ def keymap(func, d, factory=dict):
     return rv
 
 
-def itemmap(func, d, factory=dict):
+def itemmap(func: Callable[[Tuple[_K, _V]], Tuple[_K2, _V2]],
+            d: Any,
+            factory: Callable[[], Any] = dict
+            ) -> Any:
     """ Apply function to items of dictionary
 
     >>> accountids = {"Alice": 10, "Bob": 20}
