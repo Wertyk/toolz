@@ -1,14 +1,23 @@
+from __future__ import annotations
+
 import operator
 import collections
 from functools import reduce
 from collections.abc import Mapping
+from collections.abc import Callable, MutableMapping
+from typing import Any, Dict, List, TypeVar
 
 __all__ = ('merge', 'merge_with', 'valmap', 'keymap', 'itemmap',
            'valfilter', 'keyfilter', 'itemfilter',
            'assoc', 'dissoc', 'assoc_in', 'update_in', 'get_in')
 
 
-def _get_factory(f, kwargs):
+_V = TypeVar('_V')
+_V2 = TypeVar('_V2')
+
+
+def _get_factory(f: Callable[..., Any],
+                 kwargs: Dict[str, Any]) -> Callable[[], MutableMapping[Any, Any]]:
     factory = kwargs.pop('factory', dict)
     if kwargs:
         raise TypeError("{}() got an unexpected keyword argument "
@@ -16,7 +25,8 @@ def _get_factory(f, kwargs):
     return factory
 
 
-def merge(*dicts, **kwargs):
+def merge(*dicts,
+          **kwargs: Any) -> Any:
     """ Merge a collection of dictionaries
 
     >>> merge({1: 'one'}, {2: 'two'})
@@ -40,7 +50,9 @@ def merge(*dicts, **kwargs):
     return rv
 
 
-def merge_with(func, *dicts, **kwargs):
+def merge_with(func: Callable[[List[_V]], _V2],
+               *dicts,
+               **kwargs: Any) -> Any:
     """ Merge dictionaries and apply function to combined values
 
     A key may occur in more than one dict, and all values mapped from the key
