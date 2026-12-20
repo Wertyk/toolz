@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import itertools
 import heapq
 import collections
@@ -5,7 +7,11 @@ import operator
 from functools import partial
 from itertools import filterfalse, zip_longest
 from collections.abc import Sequence
+from collections.abc import Callable, Hashable, Iterable, Iterator
+from typing import Any, TypeVar
 from toolz.utils import no_default
+
+_T = TypeVar('_T')
 
 
 __all__ = ('remove', 'accumulate', 'groupby', 'merge_sorted', 'interleave',
@@ -215,7 +221,7 @@ def _merge_sorted_binary_key(seqs, key):
     yield from seq1
 
 
-def interleave(seqs):
+def interleave(seqs: Iterable[Iterable[_T]]) -> Iterator[_T]:
     """ Interleave a sequence of sequences
 
     >>> list(interleave([[1, 2], [3, 4]]))
@@ -239,7 +245,8 @@ def interleave(seqs):
             iters = itertools.cycle(itertools.takewhile(predicate, iters))
 
 
-def unique(seq, key=None):
+def unique(seq: Iterable[_T],
+           key: Callable[[_T], Hashable] | None = None) -> Iterator[_T]:
     """ Return only unique elements of a sequence
 
     >>> tuple(unique((1, 2, 3)))
@@ -252,7 +259,7 @@ def unique(seq, key=None):
     >>> tuple(unique(['cat', 'mouse', 'dog', 'hen'], key=len))
     ('cat', 'mouse')
     """
-    seen = set()
+    seen: set[object] = set()
     seen_add = seen.add
     if key is None:
         for item in seq:
@@ -267,7 +274,7 @@ def unique(seq, key=None):
                 yield item
 
 
-def isiterable(x):
+def isiterable(x: Any) -> bool:
     """ Is x iterable?
 
     >>> isiterable([1, 2, 3])
