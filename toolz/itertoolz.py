@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import itertools
 import heapq
 import collections
@@ -5,7 +7,12 @@ import operator
 from functools import partial
 from itertools import filterfalse, zip_longest
 from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any, TypeVar
 from toolz.utils import no_default
+
+
+_T = TypeVar('_T', bound=Any)
 
 
 __all__ = ('remove', 'accumulate', 'groupby', 'merge_sorted', 'interleave',
@@ -104,7 +111,7 @@ def groupby(key, seq):
     return rv
 
 
-def merge_sorted(*seqs, **kwargs):
+def merge_sorted(*seqs: Iterable[_T], **kwargs: Any) -> Iterator[_T]:
     """ Merge and sort a collection of sorted collections
 
     This works lazily and only keeps one value from each iterable in memory.
@@ -132,7 +139,7 @@ def merge_sorted(*seqs, **kwargs):
         return _merge_sorted_binary_key(seqs, key)
 
 
-def _merge_sorted_binary(seqs):
+def _merge_sorted_binary(seqs: Sequence[Iterable[_T]]) -> Iterator[_T]:
     mid = len(seqs) // 2
     L1 = seqs[:mid]
     if len(L1) == 1:
@@ -172,7 +179,8 @@ def _merge_sorted_binary(seqs):
     yield from seq1
 
 
-def _merge_sorted_binary_key(seqs, key):
+def _merge_sorted_binary_key(seqs: Sequence[Iterable[_T]],
+                             key: Callable[[_T], Any]) -> Iterator[_T]:
     mid = len(seqs) // 2
     L1 = seqs[:mid]
     if len(L1) == 1:
