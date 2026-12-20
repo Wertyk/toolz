@@ -5,6 +5,7 @@ import collections
 from functools import reduce
 from collections.abc import Mapping
 from collections.abc import Callable, MutableMapping
+from collections.abc import Iterable
 from typing import Tuple
 from typing import Any, Dict, List, TypeVar
 
@@ -17,6 +18,7 @@ _K = TypeVar('_K')
 _K2 = TypeVar('_K2')
 _V = TypeVar('_V')
 _V2 = TypeVar('_V2')
+_M = TypeVar('_M', bound=Any)
 
 
 def _get_factory(f: Callable[..., Any],
@@ -215,7 +217,11 @@ def itemfilter(predicate: Callable[[Tuple[_K, _V]], object],
     return rv
 
 
-def assoc(d, key, value, factory=dict):
+def assoc(d: _M,
+          key: _K,
+          value: _V,
+          factory: Callable[[], Any] = dict
+          ) -> _M:
     """ Return a new dict with new key value pair
 
     New dict has d[key] set to value. Does not modify the initial dictionary.
@@ -231,7 +237,9 @@ def assoc(d, key, value, factory=dict):
     return d2
 
 
-def dissoc(d, *keys, **kwargs):
+def dissoc(d: _M,
+           *keys: _K,
+           **kwargs: Any) -> _M:
     """ Return a new dict with the given key(s) removed.
 
     New dict has d[key] deleted for each supplied key.
@@ -245,7 +253,7 @@ def dissoc(d, *keys, **kwargs):
     {'x': 1}
     """
     factory = _get_factory(dissoc, kwargs)
-    d2 = factory()
+    d2: Any = factory()
 
     if len(keys) < len(d) * .6:
         d2.update(d)
@@ -260,7 +268,11 @@ def dissoc(d, *keys, **kwargs):
     return d2
 
 
-def assoc_in(d, keys, value, factory=dict):
+def assoc_in(d: _M,
+             keys: Iterable[_K],
+             value: _V,
+             factory: Callable[[], Any] = dict
+             ) -> _M:
     """ Return a new dict with new, potentially nested, key value pair
 
     >>> purchase = {'name': 'Alice',
