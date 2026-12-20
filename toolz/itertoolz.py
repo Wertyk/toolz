@@ -813,7 +813,7 @@ def pluck(ind: Any, seqs: Iterable[Any],
     return (_get(ind, seq, default) for seq in seqs)
 
 
-def getter(index):
+def getter(index: Any):
     if isinstance(index, list):
         if len(index) == 1:
             index = index[0]
@@ -826,8 +826,10 @@ def getter(index):
         return operator.itemgetter(index)
 
 
-def join(leftkey, leftseq, rightkey, rightseq,
-         left_default=no_default, right_default=no_default):
+def join(leftkey: Any, leftseq: Iterable[_T],
+         rightkey: Any, rightseq: Iterable[_U],
+         left_default: Any = no_default,
+         right_default: Any = no_default) -> Iterator[tuple[Any, Any]]:
     """ Join two sequences on common attributes
 
     This is a semi-streaming operation.  The LEFT sequence is fully evaluated
@@ -910,7 +912,7 @@ def join(leftkey, leftseq, rightkey, rightseq,
             else:
                 yield (left_default, item)
     elif right_default != no_default:
-        seen_keys = set()
+        seen_keys: set[Hashable] = set()
         seen = seen_keys.add
 
         if left_default == no_default:
@@ -938,7 +940,7 @@ def join(leftkey, leftseq, rightkey, rightseq,
                     yield (match, right_default)
 
 
-def diff(*seqs, **kwargs):
+def diff(*seqs: Any, **kwargs: Any) -> Iterator[tuple[Any, ...]]:
     """ Return those items that differ between sequences
 
     >>> list(diff([1, 2, 3], [1, 2, 10, 100]))
