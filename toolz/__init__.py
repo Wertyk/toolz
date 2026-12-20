@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from .itertoolz import *
 
 from .functoolz import *
