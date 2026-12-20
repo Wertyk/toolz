@@ -715,7 +715,7 @@ def partition(n, seq, pad=no_pad):
         return zip_longest(*args, fillvalue=pad)
 
 
-def partition_all(n, seq):
+def partition_all(n: int, seq) -> Iterator[tuple[Any, ...]]:
     """ Partition all elements of sequence into tuples of length at most n
 
     The final tuple may be shorter to accommodate extra elements.
@@ -765,7 +765,7 @@ def partition_all(n, seq):
         yield prev
 
 
-def count(seq):
+def count(seq) -> int:
     """ Count the number of items in seq
 
     Like the builtin ``len`` but works on lazy sequences.
@@ -780,7 +780,8 @@ def count(seq):
     return sum(1 for i in seq)
 
 
-def pluck(ind, seqs, default=no_default):
+def pluck(ind: Any, seqs: Iterable[Any],
+          default: Any = no_default) -> Iterator[Any]:
     """ plucks an element or several elements from each item in a sequence.
 
     ``pluck`` maps ``itertoolz.get`` over a sequence and returns one or more
