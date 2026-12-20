@@ -379,7 +379,7 @@ def first(seq: Iterable[_T]) -> _T:
     return next(iter(seq))
 
 
-def second(seq):
+def second(seq: Iterable[_T]) -> _T:
     """ The second element in a sequence
 
     >>> second('ABC')
@@ -390,7 +390,7 @@ def second(seq):
     return next(seq)
 
 
-def nth(n, seq):
+def nth(n: int, seq: Iterable[_T]) -> _T:
     """ The nth element in a sequence
 
     >>> nth(1, 'ABC')
@@ -402,7 +402,7 @@ def nth(n, seq):
         return next(itertools.islice(seq, n, None))
 
 
-def last(seq):
+def last(seq: Iterable[_T]) -> _T:
     """ The last element in a sequence
 
     >>> last('ABC')
