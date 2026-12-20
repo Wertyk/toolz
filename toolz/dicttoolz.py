@@ -6,6 +6,7 @@ from functools import reduce
 from collections.abc import Mapping
 from collections.abc import Callable, MutableMapping
 from collections.abc import Iterable
+from collections.abc import Hashable
 from typing import Tuple
 from typing import Any, Dict, List, TypeVar
 
@@ -287,7 +288,12 @@ def assoc_in(d: _M,
     return update_in(d, keys, lambda x: value, value, factory)
 
 
-def update_in(d, keys, func, default=None, factory=dict):
+def update_in(d: Any,
+              keys: Iterable[Hashable],
+              func: Callable[[Any], Any],
+              default: Any = None,
+              factory: Callable[[], Any] = dict
+              ) -> Any:
     """ Update value in a (potentially) nested dictionary
 
     inputs:
@@ -345,7 +351,10 @@ def update_in(d, keys, func, default=None, factory=dict):
     return rv
 
 
-def get_in(keys, coll, default=None, no_default=False):
+def get_in(keys: Iterable[Hashable],
+           coll: Any,
+           default: Any = None,
+           no_default: bool = False) -> Any:
     """ Returns coll[i0][i1]...[iX] where [i0, i1, ..., iX]==keys.
 
     If coll[i0][i1]...[iX] cannot be found, returns ``default``, unless
