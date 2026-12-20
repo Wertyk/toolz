@@ -142,7 +142,10 @@ def itemmap(func: Callable[[Tuple[_K, _V]], Tuple[_K2, _V2]],
     return rv
 
 
-def valfilter(predicate, d, factory=dict):
+def valfilter(predicate: Callable[[_V], object],
+              d: Any,
+              factory: Callable[[], Any] = dict
+              ) -> Any:
     """ Filter items in dictionary by value
 
     >>> iseven = lambda x: x % 2 == 0
@@ -162,7 +165,10 @@ def valfilter(predicate, d, factory=dict):
     return rv
 
 
-def keyfilter(predicate, d, factory=dict):
+def keyfilter(predicate: Callable[[_K], object],
+              d: Any,
+              factory: Callable[[], Any] = dict
+              ) -> Any:
     """ Filter items in dictionary by key
 
     >>> iseven = lambda x: x % 2 == 0
@@ -182,7 +188,10 @@ def keyfilter(predicate, d, factory=dict):
     return rv
 
 
-def itemfilter(predicate, d, factory=dict):
+def itemfilter(predicate: Callable[[Tuple[_K, _V]], object],
+               d: Any,
+               factory: Callable[[], Any] = dict
+               ) -> Any:
     """ Filter items in dictionary by item
 
     >>> def isvalid(item):
