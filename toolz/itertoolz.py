@@ -14,6 +14,8 @@ from toolz.utils import no_default
 _T = TypeVar('_T')
 _U = TypeVar('_U')
 _K = TypeVar('_K')
+_V = TypeVar('_V')
+_H = TypeVar('_H', bound=Hashable)
 
 
 __all__ = ('remove', 'accumulate', 'groupby', 'merge_sorted', 'interleave',
@@ -528,7 +530,7 @@ def cons(el: _T, seq: Iterable[_T]) -> Iterator[_T]:
     return itertools.chain([el], seq)
 
 
-def interpose(el, seq):
+def interpose(el: _T, seq: Iterable[_T]) -> Iterator[_T]:
     """ Introduce element between each pair of elements in seq
 
     >>> list(interpose("a", [1, 2, 3]))
@@ -544,7 +546,7 @@ def interpose(el, seq):
     return inposed
 
 
-def frequencies(seq):
+def frequencies(seq: Iterable[_H]) -> dict[_H, int]:
     """ Find number of occurrences of each value in seq
 
     >>> frequencies(['cat', 'cat', 'ox', 'pig', 'pig', 'cat'])  #doctest: +SKIP
@@ -560,7 +562,10 @@ def frequencies(seq):
     return dict(d)
 
 
-def reduceby(key, binop, seq, init=no_default):
+def reduceby(key: Any,
+             binop: Callable[[_V, _T], _V],
+             seq: Iterable[_T],
+             init: Any = no_default) -> dict[_K, _V]:
     """ Perform a simultaneous groupby and reduction
 
     The computation:
@@ -627,7 +632,7 @@ def reduceby(key, binop, seq, init=no_default):
         init = lambda: _init
     if not callable(key):
         key = getter(key)
-    d = {}
+    d: dict[_K, Any] = {}
     for item in seq:
         k = key(item)
         if k not in d:
