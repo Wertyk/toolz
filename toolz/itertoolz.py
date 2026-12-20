@@ -12,6 +12,7 @@ from typing import Any, TypeVar
 from toolz.utils import no_default
 
 _T = TypeVar('_T')
+_U = TypeVar('_U')
 _K = TypeVar('_K')
 
 
@@ -496,7 +497,7 @@ def concat(seqs: Iterable[Iterable[_T]]) -> Iterator[_T]:
     return itertools.chain.from_iterable(seqs)
 
 
-def concatv(*seqs):
+def concatv(*seqs: Iterable[_T]) -> Iterator[_T]:
     """ Variadic version of concat
 
     >>> list(concatv([], ["a"], ["b", "c"]))
@@ -508,7 +509,7 @@ def concatv(*seqs):
     return concat(seqs)
 
 
-def mapcat(func, seqs):
+def mapcat(func: Callable[[_T], Iterable[_U]], seqs: Iterable[_T]) -> Iterator[_U]:
     """ Apply func to each sequence in seqs, concatenating results.
 
     >>> list(mapcat(lambda s: [c.upper() for c in s],
@@ -518,7 +519,7 @@ def mapcat(func, seqs):
     return concat(map(func, seqs))
 
 
-def cons(el, seq):
+def cons(el: _T, seq: Iterable[_T]) -> Iterator[_T]:
     """ Add el to beginning of (possibly infinite) sequence seq.
 
     >>> list(cons(1, [2, 3]))
