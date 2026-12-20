@@ -348,7 +348,7 @@ def tail(n: int, seq) -> Sequence[_T]:
         return tuple(collections.deque(seq, n))
 
 
-def drop(n, seq):
+def drop(n: int, seq: Iterable[_T]) -> Iterator[_T]:
     """ The sequence following the first n elements
 
     >>> list(drop(2, [10, 20, 30, 40, 50]))
@@ -361,7 +361,7 @@ def drop(n, seq):
     return itertools.islice(seq, n, None)
 
 
-def take_nth(n, seq):
+def take_nth(n: int, seq: Iterable[_T]) -> Iterator[_T]:
     """ Every nth item in seq
 
     >>> list(take_nth(2, [10, 20, 30, 40, 50]))
@@ -370,7 +370,7 @@ def take_nth(n, seq):
     return itertools.islice(seq, 0, None, n)
 
 
-def first(seq):
+def first(seq: Iterable[_T]) -> _T:
     """ The first element in a sequence
 
     >>> first('ABC')
