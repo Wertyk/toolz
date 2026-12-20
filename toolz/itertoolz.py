@@ -294,7 +294,7 @@ def isiterable(x: Any) -> bool:
         return False
 
 
-def isdistinct(seq):
+def isdistinct(seq) -> bool:
     """ All values in sequence are distinct
 
     >>> isdistinct([1, 2, 3])
@@ -319,7 +319,7 @@ def isdistinct(seq):
         return len(seq) == len(set(seq))
 
 
-def take(n, seq):
+def take(n: int, seq: Iterable[_T]) -> Iterator[_T]:
     """ The first n elements of a sequence
 
     >>> list(take(2, [10, 20, 30, 40, 50]))
@@ -332,7 +332,7 @@ def take(n, seq):
     return itertools.islice(seq, n)
 
 
-def tail(n, seq):
+def tail(n: int, seq) -> Sequence[_T]:
     """ The last n elements of a sequence
 
     >>> tail(2, [10, 20, 30, 40, 50])
