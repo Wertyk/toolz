@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 import itertools
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any, TypeVar
 from .itertoolz import frequencies, pluck, getter
+
+_T = TypeVar('_T')
 
 
 __all__ = ('countby', 'partitionby')
 
 
-def countby(key, seq):
+def countby(key: Any, seq: Iterable[_T]) -> dict[Any, int]:
     """ Count elements of a collection by a key function
 
     >>> countby(len, ['cat', 'mouse', 'dog'])
@@ -23,7 +29,8 @@ def countby(key, seq):
     return frequencies(map(key, seq))
 
 
-def partitionby(func, seq):
+def partitionby(func: Callable[[_T], Any],
+                seq: Iterable[_T]) -> Iterator[tuple[_T, ...]]:
     """ Partition a sequence according to a function
 
     Partition `s` into a sequence of lists such that, when traversing
